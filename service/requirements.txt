@@ -1,0 +1,32 @@
+# Runtime dependencies of the news-aggregator service.
+fastapi>=0.110
+uvicorn[standard]>=0.27
+python-multipart>=0.0.9
+jinja2>=3.1
+
+pandas>=2.0
+numpy>=1.24
+openpyxl>=3.1
+pyarrow>=14
+joblib>=1.3
+pydantic>=2.6
+
+scikit-learn>=1.3
+langdetect>=1.0.9
+sentence-transformers>=2.5
+
+# Light mode
+fasttext>=0.9.2
+
+# Base mode
+transformers>=4.40
+torch>=2.0
+
+# BERTopic clusterer (used by both modes — TF-IDF or SBERT input)
+bertopic>=0.16
+umap-learn>=0.5
+hdbscan>=0.8.33
+
+# Optional (tests only)
+pytest>=7.4
+httpx>=0.27

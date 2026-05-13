@@ -1,0 +1,29 @@
+services:
+  news-aggregator:
+    build:
+      context: .
+      args:
+        # CPU: keep default; GPU: pass --build-arg TORCH_INDEX=https://download.pytorch.org/whl/cu121
+        TORCH_INDEX: https://download.pytorch.org/whl/cpu
+    image: news-aggregator:latest
+    container_name: news-aggregator
+    restart: unless-stopped
+    ports:
+      - "8000:8000"
+    volumes:
+      # Mount your trained weights here. Without this mount the service
+      # still starts but only the zero-shot fallback works.
+      - ../models_weights:/app/models_weights:ro
+      - ./hf-cache:/app/.cache/huggingface
+    environment:
+      WEIGHTS_DIR: /app/models_weights
+      # Uncomment to force device:
+      # EMBEDDER_DEVICE: cuda
+    # Uncomment for NVIDIA GPU passthrough (requires nvidia-container-toolkit):
+    # deploy:
+    #   resources:
+    #     reservations:
+    #       devices:
+    #         - driver: nvidia
+    #           count: 1
+    #           capabilities: [gpu]

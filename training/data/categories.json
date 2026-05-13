@@ -1,0 +1,61 @@
+{
+  "categories": [
+    "society",
+    "economy",
+    "technology",
+    "sports",
+    "entertainment",
+    "science",
+    "other"
+  ],
+  "labels": {
+    "ru": {
+      "society": "Общество",
+      "economy": "Экономика",
+      "technology": "Технологии",
+      "sports": "Спорт",
+      "entertainment": "Развлечения",
+      "science": "Наука",
+      "other": "Прочее"
+    },
+    "en": {
+      "society": "Society",
+      "economy": "Economy",
+      "technology": "Technology",
+      "sports": "Sports",
+      "entertainment": "Entertainment",
+      "science": "Science",
+      "other": "Other"
+    }
+  },
+  "anchors": {
+    "society": [
+      "society politics government law election protest",
+      "общество политика правительство закон выборы протест"
+    ],
+    "economy": [
+      "economy business finance market stock currency company",
+      "экономика бизнес финансы рынок акции валюта компания"
+    ],
+    "technology": [
+      "technology computer software internet smartphone artificial intelligence",
+      "технологии компьютер программное обеспечение интернет смартфон искусственный интеллект"
+    ],
+    "sports": [
+      "sports football tennis match championship olympic",
+      "спорт футбол теннис матч чемпионат олимпиада"
+    ],
+    "entertainment": [
+      "entertainment movie cinema music celebrity tv show",
+      "развлечения фильм кино музыка знаменитость телешоу"
+    ],
+    "science": [
+      "science research study scientist physics biology medicine",
+      "наука исследование учёный физика биология медицина"
+    ],
+    "other": [
+      "weather lifestyle miscellaneous local news",
+      "погода стиль жизни прочее местные новости"
+    ]
+  }
+}

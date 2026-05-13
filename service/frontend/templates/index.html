@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>News Aggregator</title>
+    <link rel="stylesheet" href="/static/css/style.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="brand">News Aggregator</div>
+      <nav class="lang-tabs" id="lang-tabs">
+        <button class="lang active" data-lang="ru">RU</button>
+        <button class="lang" data-lang="en">EN</button>
+      </nav>
+      <form id="upload-form" class="upload">
+        <label class="file-pick">
+          <input type="file" id="file-input" accept=".csv,.tsv,.xlsx,.xls" />
+          <span>Choose CSV/XLSX</span>
+        </label>
+        <div class="run-group">
+          <button type="button" class="run-btn light" data-mode="light" title="TF-IDF + BERTopic / FastText supervised">Light</button>
+          <button type="button" class="run-btn base" data-mode="base" title="SBERT + BERTopic / BERT + LR">Base</button>
+        </div>
+      </form>
+    </header>
+
+    <div id="status" class="status hidden"></div>
+
+    <main class="layout">
+      <aside class="sidebar">
+        <ul id="category-list" class="categories"></ul>
+      </aside>
+
+      <section class="content">
+        <div id="empty-state" class="empty">
+          <p>Upload an XLSX or CSV file and pick a mode:</p>
+          <ul style="text-align:left;display:inline-block;margin-top:0">
+            <li><b>Light</b> — TF-IDF + BERTopic для кластеризации, FastText supervised для классификации.</li>
+            <li><b>Base</b> — SBERT + BERTopic для кластеризации, RuBERT-tiny2 (RU) / DistilBERT (EN) + LR для классификации.</li>
+          </ul>
+          <p style="margin-top:14px">Обязательные колонки: <code>title</code> и/или <code>text</code>. Опциональные: <code>url</code>, <code>source</code>, <code>published_at</code>, <code>lang</code>, <code>category</code>.</p>
+        </div>
+        <div id="clusters" class="clusters"></div>
+      </section>
+    </main>
+
+    <script>
+      window.LABELS = {{ labels | tojson | safe }};
+    </script>
+    <script src="/static/js/app.js"></script>
+  </body>
+</html>
